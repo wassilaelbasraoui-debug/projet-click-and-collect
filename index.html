@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperMarché Online - Click & Collect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🛒 SuperMarché <span>Online</span></div>
+        <div class="cart-btn" onclick="toggleCart()">
+            Panier (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Vos courses en ligne, simplement</h1>
+        <p>Choisissez entre la livraison à domicile ou le retrait en magasin (Click & Collect).</p>
+        <div class="delivery-mode">
+            <label>
+                <input type="radio" name="mode" value="Click & Collect" checked onchange="updateMode()">
+                Click & Collect (Retrait magasin)
+            </label>
+            <label>
+                <input type="radio" name="mode" value="Livraison à domicile" onchange="updateMode()">
+                Livraison à domicile
+            </label>
+        </div>
+    </section>
+
+    <nav class="categories">
+        <button class="active" onclick="filterProducts('all', this)">Tous</button>
+        <button onclick="filterProducts('alimentation', this)">Alimentation</button>
+        <button onclick="filterProducts('boissons', this)">Boissons</button>
+        <button onclick="filterProducts('hygiene', this)">Hygiène</button>
+        <button onclick="filterProducts('maison', this)">Maison</button>
+        <button onclick="filterProducts('electronique', this)">Électronique</button>
+    </nav>
+
+    <main id="products-grid" class="products-grid"></main>
+
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCart()">×</span>
+            <h2>Votre Panier</h2>
+            <p class="mode-display">Mode choisi : <strong id="selected-mode">Click & Collect</strong></p>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total : <span id="cart-total">0</span> DH</div>
+            <button class="order-btn" onclick="placeOrder()">Confirmer la commande</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Projet Cloud Computing 2026/2027 - EST Oujda | Wassila El Basraoui & Imane El Arrass</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
